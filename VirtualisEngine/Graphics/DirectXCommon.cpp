@@ -277,7 +277,7 @@ D3D12_GPU_DESCRIPTOR_HANDLE DirectXCommon::GetSRVGPUDescriptorHandle(uint32_t in
 
 uint32_t DirectXCommon::AllocateSrvIndex()
 {
-	assert(nextSrvIndex < kSrvHeapSize && "SRV heap is full. Increase kSrvHeapSize.");
+	assert(nextSrvIndex < srvHeapSize_ && "SRV heap is full. Increase kSrvHeapSize.");
 	return nextSrvIndex++;
 }
 #pragma endregion
