@@ -47,11 +47,12 @@ float Dot(const Vector3& v1, const Vector3& v2) {
 Vector3 Cross(const Vector3& v1, const Vector3& v2)
 {
 	Vector3 result;
-	return result = {
+	result = {
 		v1.y * v2.z - v1.z * v2.y,
 		v1.z * v2.x - v1.x * v2.z,
 		v1.x * v2.y - v1.y * v2.x
 	};
+	return result;
 }
 
 // ベクトルの長さ(ノルム)
@@ -175,7 +176,7 @@ Matrix4x4 Inverse(Matrix4x4 matrix)
 
 	assert(determinant != 0.0f);
 	float invDet = 1.0f / determinant;
-	return matrix =
+	matrix =
 	{
 		 (matrix.m[1][1] * (matrix.m[2][2] * matrix.m[3][3] - matrix.m[2][3] * matrix.m[3][2]) - matrix.m[1][2] * (matrix.m[2][1] * matrix.m[3][3] - matrix.m[2][3] * matrix.m[3][1]) + matrix.m[1][3] * (matrix.m[2][1] * matrix.m[3][2] - matrix.m[2][2] * matrix.m[3][1])) * invDet,
 		-(matrix.m[0][1] * (matrix.m[2][2] * matrix.m[3][3] - matrix.m[2][3] * matrix.m[3][2]) - matrix.m[0][2] * (matrix.m[2][1] * matrix.m[3][3] - matrix.m[2][3] * matrix.m[3][1]) + matrix.m[0][3] * (matrix.m[2][1] * matrix.m[3][2] - matrix.m[2][2] * matrix.m[3][1])) * invDet,
@@ -197,6 +198,7 @@ Matrix4x4 Inverse(Matrix4x4 matrix)
 		-(matrix.m[0][0] * (matrix.m[1][1] * matrix.m[3][2] - matrix.m[1][2] * matrix.m[3][1]) - matrix.m[0][1] * (matrix.m[1][0] * matrix.m[3][2] - matrix.m[1][2] * matrix.m[3][0]) + matrix.m[0][2] * (matrix.m[1][0] * matrix.m[3][1] - matrix.m[1][1] * matrix.m[3][0])) * invDet,
 		 (matrix.m[0][0] * (matrix.m[1][1] * matrix.m[2][2] - matrix.m[1][2] * matrix.m[2][1]) - matrix.m[0][1] * (matrix.m[1][0] * matrix.m[2][2] - matrix.m[1][2] * matrix.m[2][0]) + matrix.m[0][2] * (matrix.m[1][0] * matrix.m[2][1] - matrix.m[1][1] * matrix.m[2][0])) * invDet,
 	};
+	return matrix;
 }
 
 // 単位行列の生成

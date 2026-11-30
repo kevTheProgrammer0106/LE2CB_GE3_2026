@@ -2,6 +2,7 @@
 
 #include "VirtualisEngine/Core/Application.h"
 #include "VirtualisEngine/Particle/ParticleLibrary.h"
+#include "SceneManager.h"
 
 class GameScene;
 class ParticleEditor;
@@ -14,6 +15,10 @@ public:
 	void Finalize();
 
 private:
+	// SceneManagerに登録するシーン名
+	static constexpr const char* kTitleSceneName = "Title";
+	static constexpr const char* kGameSceneName = "Game";
+
 	// Applicationが所有するシーンより長く存続させる
 	ParticleLibrary particleLibrary_;
 
@@ -24,6 +29,8 @@ private:
 	AppWindow* editorWindow_ = nullptr;
 	GameScene* gameScene_ = nullptr;
 	ParticleEditor* particleEditor_ = nullptr;
+
+	SceneManager* sceneManager_ = nullptr;
 
 	bool initialized_ = false;
 };

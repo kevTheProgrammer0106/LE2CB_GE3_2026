@@ -2,6 +2,7 @@
 
 #include "GameAssets.h"
 #include "GameScene.h"
+#include "TitleScene.h"
 
 #include <cassert>
 #include <memory>
@@ -48,11 +49,14 @@ void Game::Initialize(HINSTANCE instance)
 	// シーンの生成と初期化
 	// ============================================================
 	auto gameScene = std::make_unique<GameScene>();
+	auto titleScene = std::make_unique<TitleScene>();
 	auto particleEditor = std::make_unique<ParticleEditor>();
+	auto sceneManager = std::make_unique<SceneManager>();
 
 	// Applicationに所有権を渡す前に、アクセス用ポインタを保持する
 	gameScene_ = gameScene.get();
 	particleEditor_ = particleEditor.get();
+	sceneManager_ = sceneManager.get();
 
 	// GameSceneを先に初期化してParticleLibraryにエミッタを登録する
 	gameScene_->Initialize(
@@ -66,10 +70,29 @@ void Game::Initialize(HINSTANCE instance)
 		particleLibrary_
 	);
 
-	// シーンの所有権をApplicationに移す
+	// タイトルの「Start」ボタンでゲームシーンへ移る
+	titleScene->SetOnStart([this] ()
+	{
+		if ( sceneManager_ )
+		{
+			sceneManager_->RequestScene(kGameSceneName);
+		}
+	});
+
+	// SceneManagerに全シーンを登録する(切り替えても破棄されない)
+	sceneManager->AddScene(kTitleSceneName, std::move(titleScene));
+	sceneManager->AddScene(kGameSceneName, std::move(gameScene));
+
+	// F3キーで タイトル <-> ゲーム を切り替える(F1:カメラ / F2:エディタ / F4:コライダー は使用済み)
+	sceneManager->SetToggleKey(DIK_F3, kTitleSceneName, kGameSceneName);
+
+	// 最初に表示するシーン
+	sceneManager->RequestScene(kTitleSceneName);
+
+	// メインウィンドウにはSceneManagerを載せる(所有権はApplicationへ)
 	application_.AddScene(
 		application_.GetMainWindow(),
-		std::move(gameScene)
+		std::move(sceneManager)
 	);
 
 	application_.AddScene(
@@ -135,6 +158,7 @@ void Game::Finalize()
 	// Applicationがシーンを破棄したため、非所有ポインタをクリアする
 	gameScene_ = nullptr;
 	particleEditor_ = nullptr;
+	sceneManager_ = nullptr;
 	editorWindow_ = nullptr;
 
 	initialized_ = false;

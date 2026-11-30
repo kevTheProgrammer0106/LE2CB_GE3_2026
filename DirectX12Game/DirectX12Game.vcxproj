@@ -178,6 +178,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Game\GameScene.cpp" />
     <ClCompile Include="Game\InstancingObject.cpp" />
     <ClCompile Include="Game\main.cpp" />
+    <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="VirtualisEngine\Audio\SoundManager.cpp" />
     <ClCompile Include="VirtualisEngine\Core\Application.cpp" />
     <ClCompile Include="VirtualisEngine\Core\CrashHandler.cpp" />
@@ -224,6 +226,8 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="Game\GameAssets.h" />
     <ClInclude Include="Game\GameScene.h" />
     <ClInclude Include="Game\InstancingObject.h" />
+    <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="TitleScene.h" />
     <ClInclude Include="VirtualisEngine\Audio\SoundManager.h" />
     <ClInclude Include="VirtualisEngine\Core\Application.h" />
     <ClInclude Include="VirtualisEngine\Core\CrashHandler.h" />
