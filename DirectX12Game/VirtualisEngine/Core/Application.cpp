@@ -5,6 +5,10 @@ Application::~Application()
 	Shutdown();
 }
 
+void Application::Finalize()
+{
+	Shutdown();
+}
 void Application::Initialize(HINSTANCE instance, const ApplicationDesc& desc)
 {
 	instance_ = instance;
@@ -35,13 +39,14 @@ AppWindow& Application::AddWindow(const WindowDesc& desc)
 	return *windows_.back().window;
 }
 
-void Application::AddScene(AppWindow& window, IScene& scene)
+void Application::AddScene(AppWindow& window, std::unique_ptr<IScene> scene)
 {
 	for ( WindowSlot& slot : windows_ )
 	{
 		if ( slot.window.get() == &window )
 		{
-			slot.scene = &scene;
+			// シーンの所有権をウィンドウスロットに移す。
+			slot.scene = std::move(scene);
 			return;
 		}
 	}

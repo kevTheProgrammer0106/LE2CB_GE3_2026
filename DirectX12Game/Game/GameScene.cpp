@@ -128,6 +128,10 @@ void GameScene::DeleteShape(int index)
 	{
 		return;
 	}
+
+	// GPU処理の完了後に、削除する図形のリソースを解放する
+	shapes_[index]->Shutdown();
+
 	// DrawUi() はこのフレームのコマンドを積む前に呼ばれ、前フレームのGPU処理はウィンドウごとの
 	// 待機で終わっているので、ここでバッファを解放してよい
 	shapes_.erase(shapes_.begin() + index);

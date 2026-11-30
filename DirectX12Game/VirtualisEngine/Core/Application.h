@@ -66,10 +66,13 @@ public:
 	/// DirectXを初期化し、メインウィンドウとパイプライン・組み込みアセットを作る
 	void Initialize(HINSTANCE instance, const ApplicationDesc& desc = {});
 
+	/// シーンを終了し、GPUの処理が終わるのを待つ
+	void Finalize();
+
 	/// 2枚目以降のウィンドウを作る(Initialize の後)
 	AppWindow& AddWindow(const WindowDesc& desc);
 	/// ウィンドウにシーンを載せる。1つのウィンドウに載せられるシーンは1つ(複数なら最後のもの)
-	void AddScene(AppWindow& window, IScene& scene);
+	void AddScene(AppWindow& window, std::unique_ptr<IScene> scene);
 
 	/// 毎フレーム、ウィンドウの更新・描画の前 / 後に呼ばれる処理(省略可)。引数は経過時間(秒)。
 	/// 例: 設定ファイルの監視は前、F2キーなどの入力による操作は後
@@ -109,7 +112,7 @@ private:
 	struct WindowSlot
 	{
 		std::unique_ptr<AppWindow> window;
-		IScene* scene = nullptr;
+		std::unique_ptr<IScene> scene;
 	};
 
 	/// 1ウィンドウ分の「UI → 更新 → 描画」。描画したら true

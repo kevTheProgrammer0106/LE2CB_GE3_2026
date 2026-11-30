@@ -183,6 +183,9 @@
     <ClCompile Include="VirtualisEngine\Tools\TransformGizmo.cpp">
       <Filter>VirtualisEngine\Tools</Filter>
     </ClCompile>
+    <ClCompile Include="Game\Game.cpp">
+      <Filter>Game</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\imgui\imconfig.h">
@@ -325,6 +328,9 @@
     </ClInclude>
     <ClInclude Include="VirtualisEngine\Tools\TransformGizmo.h">
       <Filter>VirtualisEngine\Tools</Filter>
+    </ClInclude>
+    <ClInclude Include="Game\Game.h">
+      <Filter>Game</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
